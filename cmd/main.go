@@ -9,7 +9,7 @@ import (
 // entry point for API
 
 func main() {
-	server := api.APIServer(":8080", nil)
+	server := api.NewAPIServer(":8080", nil)
 	if err := server.Run(); err != nil {
 		log.Fatalf("woi: %v", err)
 	}

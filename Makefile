@@ -10,7 +10,7 @@ run: build
 .PHONY: migration migrate-up migrate-down
 
 migration:
-	@migrate create -ext sql -dir cmd/migrate/migrations $(name)
+	@migrate create -seq -ext sql -dir cmd/migrate/migrations $(name)
 
 migrate-up:
 	@go run cmd/migrate/main.go up

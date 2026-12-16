@@ -50,3 +50,12 @@ func scanRowsIntoProduct(rows *sql.Rows) (*types.Product, error) {
 	}
 	return product, nil
 }
+
+func (s *Store) CreateProduct(p types.CreateProductPayload) error {
+	_, err := s.db.Exec(
+		`INSERT INTO products (name, description, image, price, quantity)
+		 VALUES (?, ?, ?, ?, ?)`,
+		p.Name, p.Description, p.Image, p.Price, p.Quantity)
+
+	return err
+}

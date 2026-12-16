@@ -9,6 +9,7 @@ type UserStore interface {
 }
 
 type ProductStore interface {
+	CreateProduct(CreateProductPayload) error
 	GetProducts() ([]Product, error)
 }
 
@@ -16,7 +17,7 @@ type Product struct {
 	ID          int       `json:"id"`
 	Name        string    `json:"name"`
 	Description string    `json:"description"`
-	Image       string    `json:"image"`
+	Image       []byte    `json:"image"`
 	Price       uint64    `json:"price"`
 	Quantity    int       `json:"quantity"` // Look into whether having quantity here is the best approach
 	CreatedAt   time.Time `json:"createdAt"`
@@ -41,4 +42,13 @@ type RegisterUserPayload struct {
 type LoginUserPayload struct {
 	Email    string `json:"email" validate:"required,email"`
 	Password string `json:"password" validate:"required"`
+}
+
+type CreateProductPayload struct {
+	Name        string    `json:"name"`
+	Description string    `json:"description"`
+	Image       []byte    `json:"image"`
+	Price       uint64    `json:"price"`
+	Quantity    int       `json:"quantity"`
+	CreatedAt   time.Time `json:"createdAt"`
 }

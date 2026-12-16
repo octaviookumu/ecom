@@ -21,6 +21,7 @@ func main() {
 		Net:                  "tcp",
 		AllowNativePasswords: true,
 		ParseTime:            true,
+		MultiStatements:      true,
 	})
 	if err != nil {
 		log.Fatalf("woi db failed: %v", err)

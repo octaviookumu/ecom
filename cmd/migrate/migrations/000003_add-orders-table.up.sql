@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS orders (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  userId INT UNSIGNED NOT NULL,
+  total BIGINT UNSIGNED NOT NULL,
+  status ENUM('pending', 'completed', 'cancelled') NOT NULL DEFAULT 'pending',
+  address TEXT NOT NULL,
+  createdAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  CONSTRAINT orders_user_id_fk FOREIGN KEY (userId) REFERENCES users (id)
+)
